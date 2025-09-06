@@ -1,23 +1,74 @@
 import { NextRequest } from "next/server";
-import axios from "axios";
-import * as cheerio from "cheerio";
+import { crawlNews } from "../../../services/newsCrawler";
+import { CrawlerRequest, NewsResponse } from "../../../types";
 
 export async function POST(req: NextRequest) {
   try {
-    const { url } = await req.json();
-    if (!url) {
-      return Response.json({ error: "URL is required" }, { status: 400 });
+    const body = await req.json();
+    const { topic, count = 20, sources } = body as CrawlerRequest;
+
+    // Validate input
+    if (!topic || typeof topic !== "string" || topic.trim().length === 0) {
+      return Response.json(
+        {
+          success: false,
+          error: "موضوع جستجو الزامی است",
+          news: [],
+          total: 0,
+        } as NewsResponse,
+        { status: 400 }
+      );
     }
 
-    const { data } = await axios.get(url);
-    const $ = cheerio.load(data);
+    if (count && (count < 1 || count > 50)) {
+      return Response.json(
+        {
+          success: false,
+          error: "تعداد اخبار باید بین 1 تا 50 باشد",
+          news: [],
+          total: 0,
+        } as NewsResponse,
+        { status: 400 }
+      );
+    }
 
-   // get description from meta tag
-    const desc =
-      $('meta[name="description"]').attr("content") || "No description found";
+    console.log(`Starting news crawl for topic: "${topic}"`);
 
-    return Response.json({ desc });
-  } catch (err: any) {
-    return Response.json({ error: err.message }, { status: 500 });
+    // Crawl news
+    const news = await crawlNews({
+      topic: topic.trim(),
+      count,
+      sources,
+    });
+
+    console.log(`Crawl completed. Found ${news.length} news items.`);
+
+    return Response.json({
+      success: true,
+      news,
+      total: news.length,
+      topic: topic.trim(),
+    } as NewsResponse);
+  } catch (error: any) {
+    console.error("Crawler API error:", error);
+
+    return Response.json(
+      {
+        success: false,
+        error: error.message || "خطای داخلی سرور",
+        news: [],
+        total: 0,
+      } as NewsResponse,
+      { status: 500 }
+    );
   }
+}
+
+// Health check endpoint
+export async function GET() {
+  return Response.json({
+    success: true,
+    message: "News Crawler API is running",
+    timestamp: new Date().toISOString(),
+  });
 }

@@ -1,36 +1,199 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 📰 News Crawler - جستجوگر اخبار حرفه‌ای
 
-## Getting Started
+یک پروژه فول‌استک کامل برای جستجو و کشف اخبار از منابع معتبر فارسی و بین‌المللی با استفاده از Next.js 15، React، TypeScript و Tailwind CSS.
 
-First, run the development server:
+## ✨ ویژگی‌ها
+
+### 🔍 جستجوی هوشمند
+
+- جستجو در بیش از 100 منبع خبری معتبر
+- پشتیبانی از منابع فارسی و انگلیسی
+- الگوریتم حذف اخبار تکراری
+- جستجوی انعطاف‌پذیر (تمام اخبار مرتبط، نه فقط تطبیق دقیق)
+- محدودیت قابل تنظیم تعداد نتایج (5-50 خبر)
+- جستجوی فوری در نتایج
+- پیشنهادات جستجو با navigation کیبورد
+- جستجوی هوشمند با auto-suggestions
+
+### 🎨 رابط کاربری حرفه‌ای
+
+- طراحی ریسپانسیو برای موبایل و دسکتاپ
+- هدر و فوتر حرفه‌ای با navigation
+- کارت‌های زیبا با انیمیشن‌های نرم
+- لودینگ لیزری تصاویر
+- فیلتر پیشرفته بر اساس منبع، زبان و جستجو
+- جستجوی پیشنهادی و autocomplete
+- آمار و نمودارهای تعاملی
+- دکمه Load More برای بارگذاری تدریجی
+- پشتیبانی کامل از RTL
+- پشتیبانی از دو زبان (فارسی/انگلیسی)
+- تم تاریک/روشن با ذخیره تنظیمات کاربر
+- انیمیشن‌های پیشرفته و hover effects
+- UI/UX مدرن و حرفه‌ای
+
+### 🛠️ تکنولوژی‌های استفاده شده
+
+- **Frontend**: Next.js 15, React 19, TypeScript
+- **Styling**: Tailwind CSS 4
+- **Backend**: Next.js API Routes
+- **Web Scraping**: Axios, Cheerio
+- **State Management**: React Hooks
+
+## 🚀 نصب و راه‌اندازی
+
+### پیش‌نیازها
+
+- Node.js 18+
+- npm یا yarn
+
+### مراحل نصب
+
+1. **کلون کردن پروژه**
+
+```bash
+git clone <repository-url>
+cd news-crawler
+```
+
+2. **نصب وابستگی‌ها**
+
+```bash
+npm install
+# یا
+yarn install
+```
+
+3. **اجرای پروژه در حالت توسعه**
 
 ```bash
 npm run dev
-# or
+# یا
 yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+4. **باز کردن مرورگر**
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📁 ساختار پروژه
 
-## Learn More
+```
+news-crawler/
+├── app/                    # Next.js App Router
+│   ├── api/crawler/       # API Routes
+│   ├── globals.css        # استایل‌های全局
+│   ├── layout.tsx         # Layout اصلی
+│   └── page.tsx           # صفحه اصلی
+├── components/            # کامپوننت‌های React
+│   ├── NewsCard.tsx       # کارت خبر
+│   ├── NewsGrid.tsx       # شبکه اخبار
+│   ├── SearchForm.tsx     # فرم جستجو
+│   ├── FilterButtons.tsx  # دکمه‌های فیلتر
+│   ├── LoadingSpinner.tsx # انیمیشن لودینگ
+│   └── ErrorMessage.tsx   # پیام خطا
+├── services/              # سرویس‌ها
+│   ├── newsCrawler.ts     # سرویس کرالر
+│   └── newsSources.ts     # منابع خبری
+├── types/                 # تایپ‌های TypeScript
+│   └── index.ts
+├── utils/                 # توابع کمکی
+│   └── index.ts
+└── README.md
+```
 
-To learn more about Next.js, take a look at the following resources:
+## 🔧 تنظیمات
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### منابع خبری
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+منابع خبری در فایل `services/newsSources.ts` قابل تنظیم هستند:
 
-## Deploy on Vercel
+```typescript
+export const newsSources: NewsSource[] = [
+  {
+    name: "BBC News",
+    url: "https://www.bbc.com/news",
+    titleSelector: ".gs-c-promo-heading__title",
+    // ... سایر تنظیمات
+  },
+];
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### محدودیت‌های جستجو
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- حداکثر 50 خبر در هر جستجو
+- تایم‌اوت 10 ثانیه برای هر منبع
+- حذف خودکار اخبار تکراری
+
+## 🎯 نحوه استفاده
+
+1. **جستجو**: موضوع مورد نظر را در کادر جستجو وارد کنید
+2. **انتخاب تعداد**: تعداد اخبار مورد نظر را انتخاب کنید
+3. **فیلتر**: اخبار را بر اساس منبع یا زبان فیلتر کنید
+4. **مطالعه**: روی هر خبر کلیک کنید تا به منبع اصلی بروید
+
+## 🌐 منابع پشتیبانی شده
+
+### منابع فارسی
+
+- خبرآنلاین، مهر، تسنیم، ورزش سه
+- خبرورزشی، آخرین خبر، فوتبالی
+- شهرخبر، ایسنا، فارس، ایرنا
+- یورونیوز، DW فارسی، رادیو فردا
+- بی‌بی‌سی فارسی، VOA فارسی
+
+### منابع انگلیسی
+
+- BBC News, CNN, Reuters, ESPN
+- Goal.com, Sky Sports, TechCrunch
+- The Verge, The Guardian, The Independent
+- Daily Mail, The Telegraph, The Times
+- Financial Times, Bloomberg, Wall Street Journal
+- Forbes, Business Insider, Wired
+- Ars Technica, Engadget, Mashable, Gizmodo
+
+## 🛡️ امنیت و حریم خصوصی
+
+- عدم ذخیره‌سازی اطلاعات کاربران
+- عدم ردیابی یا کوکی‌های شخصی
+- استفاده از User-Agent استاندارد
+- احترام به robots.txt منابع
+
+## 🚀 استقرار (Deployment)
+
+### Vercel (توصیه شده)
+
+```bash
+npm run build
+vercel --prod
+```
+
+### سایر پلتفرم‌ها
+
+```bash
+npm run build
+npm start
+```
+
+## 🤝 مشارکت
+
+برای مشارکت در پروژه:
+
+1. Fork کنید
+2. شاخه جدید ایجاد کنید (`git checkout -b feature/amazing-feature`)
+3. تغییرات را commit کنید (`git commit -m 'Add amazing feature'`)
+4. Push کنید (`git push origin feature/amazing-feature`)
+5. Pull Request ایجاد کنید
+
+## 📝 مجوز
+
+این پروژه تحت مجوز MIT منتشر شده است.
+
+## 📞 پشتیبانی
+
+برای گزارش باگ یا پیشنهاد ویژگی جدید، لطفاً issue ایجاد کنید.
+
+---
+
+**ساخته شده با ❤️ و Next.js**
